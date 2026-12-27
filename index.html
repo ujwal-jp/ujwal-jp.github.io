@@ -7,6 +7,10 @@
 <meta name="color-scheme" content="light only">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iOCIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjI1IiBjeT0iMTQiIHI9IjkiIGZpbGw9IiNiYzAwMmQiLz48cGF0aCBmaWxsPSIjZmZmIiBzdHJva2U9IiMxOTRkYTciIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIGQ9Ik00IDI3UTExIDI2IDE2IDE0SDE5UTI0IDI2IDM2IDI3TTQgMzFIMzYiLz48L3N2Zz4=">
+<link rel="canonical" href="https://ujwal-jp.github.io/">
+<link rel="alternate" hreflang="ja" href="https://ujwal-jp.github.io/ja/">
+<link rel="alternate" hreflang="en" href="https://ujwal-jp.github.io/">
+<link rel="alternate" hreflang="x-default" href="https://ujwal-jp.github.io/">
 <title>Ujwal K · Research</title>
 <style>
 :root{
@@ -209,12 +213,34 @@ body[data-view=applied] .jobs li{padding:21px 0}
  header,footer,.toggle,.bib,dialog{display:none}
  body{width:auto}.hero{padding-top:0}.heading{break-after:avoid}
 }
+
+.jump{margin-left:auto}
+.language{display:inline-flex;align-items:center;white-space:nowrap;font-size:14px;font-weight:500;line-height:1.5;padding:12px 0;margin-left:22px}
+.language:before{content:"";height:1.05em;border-left:1px solid #bac5d2;margin-right:20px}
+.language[lang=ja]{font-family:"Hiragino Sans","Yu Gothic Medium",Meiryo,"Noto Sans CJK JP",sans-serif;font-size:13.5px}
+@media(max-width:570px){
+ .language,.language[lang=ja]{font-size:13px;margin-left:15px}
+ .language:before{margin-right:14px}
+}
+@media(max-width:470px){
+ header{flex-wrap:wrap}
+ header nav{grid-column-gap:21px;font-size:14px}
+ header nav a{padding:14px 0 11px}
+ .jump{order:3;width:100%;display:grid;grid-column-gap:22px;border-top:1px solid var(--fine);margin:0;justify-content:start;font-size:13px}
+ .jump a{padding:9px 0;line-height:1.55}
+ .language,.language[lang=ja]{padding:12px 0 9px;font-size:13.5px;margin-left:auto}
+ .language:before{display:none}
+ .hero{padding-top:21px}
+ .hero .art{top:7px}
+}
+@media(max-width:355px){.jump .research{display:inline-block}}
 </style>
 </head>
 <body data-view="research">
 <header>
-<nav aria-label="Portfolio"><a href="#research" aria-current="page">Research</a><a href="#work">Work</a></nav>
+<nav class="views" aria-label="Portfolio"><a href="#research" aria-current="page">Research</a><a href="#work">Work</a></nav>
 <nav class="jump" aria-label="On this page"><a class="research" href="#papers">Papers</a><a href="#experience">Experience</a><a href="#education">Education</a></nav>
+<a class="language" href="/ja/" lang="ja" hreflang="ja">日本語</a>
 </header>
 <main>
 <div class="hero">
@@ -469,15 +495,18 @@ scene.addEventListener('click',()=>{scene.classList.toggle('running')});
 scene.addEventListener('animationend',()=>scene.classList.remove('running'));
 const jobs=document.querySelector('.jobs ul');
 const [renesas,nethermind]=jobs.children;
+const languageLink=document.querySelector('.language');
+const alternatePath=languageLink.getAttribute('href');
 function render(){
  const route=location.hash.slice(1);
  const work=['work','enterprise','work-experience','work-education','work-lfm'].includes(route);
  const view=work?'work':'research';
+ languageLink.href=alternatePath+location.hash;
  const first=work?nethermind:renesas;
  if(jobs.firstElementChild!==first)jobs.prepend(first);
  document.body.dataset.view=work?'applied':'research';
  document.title='Ujwal K · '+(work?'Work':'Research');
- document.querySelectorAll('nav[aria-label="Portfolio"] a').forEach(a=>{
+ document.querySelectorAll('nav.views a').forEach(a=>{
   if(a.hash==='#'+view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
  });
  document.querySelector('.top').href='#'+view;
@@ -485,7 +514,7 @@ function render(){
   a.href='#'+(work?'work-':'')+a.hash.replace(/^#(work-)?/,'');
  });
  const key=route.replace(/^work-/,'');
- const section=['experience','education','papers','lfm','coordination','debate','hiring'].includes(key)?document.getElementById(key):null;
+ const section=['experience','education','papers','more','lfm','coordination','debate','hiring','shiba-heading','project'].includes(key)?document.getElementById(key):null;
  if(section){
    section.focus({preventScroll:true});
    section.scrollIntoView();
